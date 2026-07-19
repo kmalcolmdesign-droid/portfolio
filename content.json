@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "name": "Kwadwo Malcolm",
+    "title": "Kwadwo Malcolm — Senior Designer",
+    "year": "2026"
+  },
+  "hero": {
+    "headline": "Senior product & web designer with 7 years of experience.",
+    "experienceLabel": "Experience:",
+    "experience": [
+      { "role": "Senior Product Designer", "company": "Nimiq" },
+      { "role": "Web Designer", "company": "Autopilot" },
+      { "role": "Brand & Web Designer", "company": "Casco" },
+      { "role": "Designer", "company": "Goldesel" },
+      { "role": "Product Designer", "company": "Wasmer" },
+      { "role": "UI Designer", "company": "Tangany" }
+    ],
+    "links": [
+      { "label": "Email", "url": "mailto:kmalcolmdesign@gmail.com" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/kwadwom" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "nimiq",
+      "title": "Nimiq Wallet",
+      "description": "Redesigning the web wallet experience for a browser-first blockchain. Making crypto accessible without sacrificing power.",
+      "tags": "Product Design · Web App · Design System",
+      "images": [
+        { "ratio": "landscape", "src": "", "alt": "Nimiq wallet overview" },
+        { "ratio": "portrait",  "src": "", "alt": "Nimiq mobile view" },
+        { "ratio": "wide",      "src": "", "alt": "Nimiq full spread" },
+        { "ratio": "square",    "src": "", "alt": "Nimiq detail" },
+        { "ratio": "landscape", "src": "", "alt": "Nimiq dashboard" }
+      ]
+    },
+    {
+      "id": "autopilot",
+      "title": "Autopilot Platform",
+      "description": "Designing clarity into a data-dense B2B operations platform used daily by logistics teams.",
+      "tags": "UX Design · SaaS · Dashboard",
+      "images": [
+        { "ratio": "wide",      "src": "", "alt": "Autopilot overview" },
+        { "ratio": "portrait",  "src": "", "alt": "Autopilot sidebar" },
+        { "ratio": "landscape", "src": "", "alt": "Autopilot dashboard" },
+        { "ratio": "square",    "src": "", "alt": "Autopilot component" }
+      ]
+    },
+    {
+      "id": "casco",
+      "title": "Casco Brand & Web",
+      "description": "Full brand identity and website for an emerging creative studio — from visual language to a live custom-built site.",
+      "tags": "Brand Identity · Web Design",
+      "images": [
+        { "ratio": "square",    "src": "", "alt": "Casco logo" },
+        { "ratio": "landscape", "src": "", "alt": "Casco website" },
+        { "ratio": "portrait",  "src": "", "alt": "Casco brand book" },
+        { "ratio": "wide",      "src": "", "alt": "Casco full spread" }
+      ]
+    }
+  ],
+  "footer": {
+    "links": [
+      { "label": "Email",     "url": "mailto:kmalcolmdesign@gmail.com" },
+      { "label": "LinkedIn",  "url": "https://linkedin.com/in/kwadwom" },
+      { "label": "Instagram", "url": "https://instagram.com/kwadwom" }
+    ]
+  }
+}

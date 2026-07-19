@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #fff;
+      --ink: #111;
+      --sub: #888;
+      --line: #e5e5e5;
+      --accent: #111;
+      --danger: #c0392b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── LOCK SCREEN ── */
+    #lock {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    #lock.hidden { display: none; }
+
+    .lock-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 48px;
+      width: 360px;
+      text-align: center;
+    }
+    .lock-box h1 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+    .lock-box p  { font-size: 13px; color: var(--sub); margin-bottom: 28px; }
+
+    .lock-box input {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .lock-box input:focus { border-color: var(--ink); }
+
+    .lock-error { font-size: 12px; color: var(--danger); margin-top: 8px; display: none; }
+
+    /* ── LAYOUT ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    header h1 { font-size: 14px; font-weight: 500; }
+    header .header-right { display: flex; gap: 12px; align-items: center; }
+
+    .main { max-width: 900px; margin: 0 auto; padding: 48px 40px; }
+
+    /* ── SECTIONS ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-head h2 { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--sub); }
+
+    .section-body { padding: 28px; }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 300;
+      background: var(--bg);
+      outline: none;
+      resize: vertical;
+      transition: border-color .15s;
+    }
+    .field input:focus,
+    .field textarea:focus { border-color: var(--ink); }
+
+    .field textarea { min-height: 80px; }
+
+    /* ── EXPERIENCE LIST ── */
+    .exp-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ── PROJECT CARD ── */
+    .project-card {
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .project-card:last-child { margin-bottom: 0; }
+
+    .project-head {
+      padding: 16px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .project-head span { font-size: 13px; font-weight: 500; }
+    .project-head .toggle { font-size: 18px; color: var(--sub); }
+
+    .project-body { padding: 20px; display: none; }
+    .project-body.open { display: block; }
+
+    /* ── IMAGES ── */
+    .img-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    .img-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .img-row select,
+    .img-row input {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--surface);
+      outline: none;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: 0.7; }
+    .btn.primary   { background: var(--ink); color: #fff; }
+    .btn.secondary { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+    .btn.danger    { background: transparent; border: 1px solid var(--line); color: var(--danger); }
+    .btn.small     { padding: 6px 12px; font-size: 12px; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 32px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff;
+      padding: 12px 24px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; }
+
+    .preview-link { font-size: 12px; color: var(--sub); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- LOCK SCREEN -->
+  <div id="lock">
+    <div class="lock-box">
+      <h1>Portfolio Admin</h1>
+      <p>Enter your password to continue</p>
+      <input type="password" id="pwd-input" placeholder="Password" />
+      <button class="btn primary" style="width:100%" onclick="unlock()">Enter</button>
+      <p class="lock-error" id="lock-error">Incorrect password</p>
+    </div>
+  </div>
+
+  <header>
+    <h1>Portfolio Admin</h1>
+    <div class="header-right">
+      <a class="preview-link" href="./index.html" target="_blank">Preview site →</a>
+      <button class="btn primary" onclick="saveAll()">Save changes</button>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- META -->
+    <div class="section">
+      <div class="section-head"><h2>Site info</h2></div>
+      <div class="section-body">
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="meta-name" />
+        </div>
+        <div class="field">
+          <label>Page title</label>
+          <input type="text" id="meta-title" />
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="section">
+      <div class="section-head"><h2>Hero</h2></div>
+      <div class="section-body">
+        <div class="field">
+          <label>Headline</label>
+          <textarea id="hero-headline"></textarea>
+        </div>
+        <div class="field">
+          <label>Experience list</label>
+          <div class="exp-list" id="exp-list"></div>
+          <button class="btn secondary small" style="margin-top:10px" onclick="addExp()">+ Add role</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <button class="btn secondary small" onclick="addProject()">+ Add project</button>
+      </div>
+      <div class="section-body" id="projects-list"></div>
+    </div>
+
+    <!-- FOOTER LINKS -->
+    <div class="section">
+      <div class="section-head"><h2>Footer links</h2></div>
+      <div class="section-body" id="footer-links"></div>
+    </div>
+
+  </div>
+
+  <div id="toast">Changes saved</div>
+
+  <script>
+    // ── PASSWORD ──────────────────────────────────────────
+    // Change this to your own password
+    const PASSWORD = 'kwadwo2026';
+
+    function unlock() {
+      const val = document.getElementById('pwd-input').value;
+      if (val === PASSWORD) {
+        document.getElementById('lock').classList.add('hidden');
+        init();
+      } else {
+        document.getElementById('lock-error').style.display = 'block';
+      }
+    }
+    document.getElementById('pwd-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') unlock();
+    });
+
+    // ── STATE ─────────────────────────────────────────────
+    let data = {};
+
+    async function init() {
+      const res = await fetch('./content.json');
+      data = await res.json();
+      render();
+    }
+
+    // ── RENDER ────────────────────────────────────────────
+    function render() {
+      // Meta
+      document.getElementById('meta-name').value  = data.meta.name;
+      document.getElementById('meta-title').value = data.meta.title;
+
+      // Hero headline
+      document.getElementById('hero-headline').value = data.hero.headline;
+
+      // Experience
+      renderExp();
+
+      // Projects
+      renderProjects();
+
+      // Footer links
+      renderFooterLinks();
+    }
+
+    function renderExp() {
+      const list = document.getElementById('exp-list');
+      list.innerHTML = data.hero.experience.map((e, i) => `
+        <div class="exp-row">
+          <input type="text" value="${e.role}"    oninput="data.hero.experience[${i}].role = this.value"    placeholder="Role" />
+          <input type="text" value="${e.company}" oninput="data.hero.experience[${i}].company = this.value" placeholder="Company" />
+          <button class="btn danger small" onclick="removeExp(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addExp() {
+      data.hero.experience.push({ role: '', company: '' });
+      renderExp();
+    }
+
+    function removeExp(i) {
+      data.hero.experience.splice(i, 1);
+      renderExp();
+    }
+
+    function renderProjects() {
+      const list = document.getElementById('projects-list');
+      list.innerHTML = data.projects.map((p, pi) => `
+        <div class="project-card">
+          <div class="project-head" onclick="toggleProject(${pi})">
+            <span>${p.title || 'Untitled project'}</span>
+            <span class="toggle" id="toggle-${pi}">+</span>
+          </div>
+          <div class="project-body" id="pbody-${pi}">
+            <div class="field">
+              <label>Project title</label>
+              <input type="text" value="${p.title}" oninput="data.projects[${pi}].title = this.value; document.querySelector('#pbody-${pi}').previousElementSibling.querySelector('span').textContent = this.value" />
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea oninput="data.projects[${pi}].description = this.value">${p.description}</textarea>
+            </div>
+            <div class="field">
+              <label>Tags (separate with ·)</label>
+              <input type="text" value="${p.tags}" oninput="data.projects[${pi}].tags = this.value" />
+            </div>
+            <div class="field">
+              <label>Images</label>
+              <div class="img-list">
+                ${p.images.map((img, ii) => `
+                  <div class="img-row">
+                    <select onchange="data.projects[${pi}].images[${ii}].ratio = this.value">
+                      ${['landscape','portrait','square','wide'].map(r =>
+                        `<option value="${r}" ${img.ratio === r ? 'selected' : ''}>${r}</option>`
+                      ).join('')}
+                    </select>
+                    <input type="text" value="${img.src}" placeholder="Image URL" oninput="data.projects[${pi}].images[${ii}].src = this.value" />
+                    <button class="btn danger small" onclick="removeImage(${pi}, ${ii})">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="btn secondary small" style="margin-top:10px" onclick="addImage(${pi})">+ Add image</button>
+            </div>
+            <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--line)">
+              <button class="btn danger small" onclick="removeProject(${pi})">Remove project</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleProject(i) {
+      const body   = document.getElementById(`pbody-${i}`);
+      const toggle = document.getElementById(`toggle-${i}`);
+      const open   = body.classList.toggle('open');
+      toggle.textContent = open ? '−' : '+';
+    }
+
+    function addProject() {
+      data.projects.push({
+        id: 'project-' + Date.now(),
+        title: '',
+        description: '',
+        tags: '',
+        images: [{ ratio: 'landscape', src: '', alt: '' }]
+      });
+      renderProjects();
+      toggleProject(data.projects.length - 1);
+    }
+
+    function removeProject(i) {
+      if (!confirm('Remove this project?')) return;
+      data.projects.splice(i, 1);
+      renderProjects();
+    }
+
+    function addImage(pi) {
+      data.projects[pi].images.push({ ratio: 'landscape', src: '', alt: '' });
+      renderProjects();
+    }
+
+    function removeImage(pi, ii) {
+      data.projects[pi].images.splice(ii, 1);
+      renderProjects();
+    }
+
+    function renderFooterLinks() {
+      const el = document.getElementById('footer-links');
+      el.innerHTML = data.footer.links.map((l, i) => `
+        <div class="exp-row" style="margin-bottom:10px">
+          <input type="text" value="${l.label}" oninput="data.footer.links[${i}].label = this.value" placeholder="Label" />
+          <input type="text" value="${l.url}"   oninput="data.footer.links[${i}].url = this.value"   placeholder="URL" />
+          <button class="btn danger small" onclick="data.footer.links.splice(${i},1); renderFooterLinks()">✕</button>
+        </div>
+      `).join('') + `<button class="btn secondary small" onclick="data.footer.links.push({label:'',url:''}); renderFooterLinks()">+ Add link</button>`;
+    }
+
+    // ── SAVE ─────────────────────────────────────────────
+    function saveAll() {
+      // Collect latest values from inputs
+      data.meta.name  = document.getElementById('meta-name').value;
+      data.meta.title = document.getElementById('meta-title').value;
+      data.hero.headline = document.getElementById('hero-headline').value;
+
+      // Download updated content.json
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'content.json';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      showToast('content.json downloaded — replace the file in your site folder');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>

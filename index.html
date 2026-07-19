@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwadwo Malcolm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:   #f5f4f0;
+      --ink:  #111;
+      --sub:  #888;
+      --line: #ddd;
+      --m:    32px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 28px var(--m) 0;
+    }
+
+    nav .nav-name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .01em;
+    }
+
+    nav .nav-contact {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--sub);
+      transition: color .18s;
+    }
+    nav .nav-contact:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 60px);
+      padding: 60px var(--m) var(--m);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-hed {
+      font-size: clamp(42px, 6vw, 96px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      max-width: 820px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .experience .exp-label {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 300;
+      margin-bottom: 10px;
+      letter-spacing: .01em;
+    }
+
+    .experience ul { list-style: none; }
+
+    .experience li {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: -.01em;
+    }
+
+    .experience li .muted {
+      font-weight: 300;
+      color: var(--sub);
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 2px;
+    }
+
+    .hero-links a {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--sub);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .18s;
+    }
+    .hero-links a:hover { color: var(--ink); }
+
+    /* ── CASE STUDIES ── */
+    .case-study {
+      padding: 80px var(--m);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Title left, description right — Andrii's layout */
+    .cs-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .cs-title {
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    .cs-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cs-desc {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--sub);
+      letter-spacing: -.01em;
+    }
+
+    .cs-meta {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--sub);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── IMAGES ──
+       Fixed height baseline (16:9 sets the widest image).
+       Width varies by ratio — portrait narrower, landscape wider.
+       Each image is centered with visible background on both sides.
+    ─────────────────────────────────────────────────────── */
+    .cs-images {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 0 60px; /* breathing room — background visible on sides */
+    }
+
+    .img-block {
+      background: #e2dfda;
+      overflow: hidden;
+      height: 420px;
+    }
+
+    /* 16:9 = widest; portrait = narrowest */
+    .img-block.landscape { width: calc(420px * (16/9)); }  /* ~747px */
+    .img-block.wide      { width: calc(420px * (21/9)); }  /* ~980px — capped below */
+    .img-block.square    { width: 420px; }
+    .img-block.portrait  { width: calc(420px * (3/4)); }   /* ~315px */
+
+    /* don't let wide images exceed the content column */
+    .img-block.wide { max-width: 100%; }
+
+    .img-block img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* placeholder */
+    .ph-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: .06em;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── SCALE-IN SCROLL ANIMATION ── */
+    .img-block {
+      transform: scale(0.33);
+      opacity: 1;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .img-block.in-view {
+      transform: scale(1);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 60px var(--m);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .f-copy { font-size: 13px; color: var(--sub); font-weight: 300; }
+
+    footer .f-links { display: flex; gap: 24px; }
+    footer .f-links a {
+      font-size: 13px;
+      color: var(--sub);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .18s;
+    }
+    footer .f-links a:hover { color: var(--ink); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      :root { --m: 20px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 40px; }
+      .cs-intro { grid-template-columns: 1fr; gap: 24px; }
+      .img-block { height: 280px; }
+      .img-block.landscape { width: 90vw; }
+      .img-block.wide      { width: 90vw; }
+      .img-block.square    { width: 75vw; }
+      .img-block.portrait  { width: 55vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shells filled by JS -->
+  <nav id="nav"></nav>
+  <section class="hero" id="hero"></section>
+  <main id="projects"></main>
+  <footer id="footer"></footer>
+
+  <script>
+  (async () => {
+    // ── Load content ──────────────────────────────────────
+    // Works both on Netlify (fetch) and locally via file://
+    let data;
+    try {
+      const res = await fetch('./content.json');
+      data = await res.json();
+    } catch {
+      // fallback: inline content so the page never breaks
+      data = window.__CONTENT__ || {};
+    }
+
+    const { meta, hero, projects, footer } = data;
+
+    // ── NAV ───────────────────────────────────────────────
+    document.title = meta.title;
+    document.getElementById('nav').innerHTML = `
+      <span class="nav-name">${meta.name}</span>
+      <a class="nav-contact" href="${hero.links.find(l => l.label === 'Email')?.url || '#'}">Contact</a>
+    `;
+
+    // ── HERO ──────────────────────────────────────────────
+    const expItems = hero.experience.map(e =>
+      `<li>${e.role} <span class="muted">@ ${e.company}</span></li>`
+    ).join('');
+
+    const heroLinks = hero.links.map(l =>
+      `<a href="${l.url}" ${l.url.startsWith('http') ? 'target="_blank"' : ''}>${l.label}</a>`
+    ).join('');
+
+    document.getElementById('hero').innerHTML = `
+      <h1 class="hero-hed">${hero.headline}</h1>
+      <div class="hero-bottom">
+        <div class="experience">
+          <p class="exp-label">${hero.experienceLabel}</p>
+          <ul>${expItems}</ul>
+        </div>
+        <div class="hero-links">${heroLinks}</div>
+      </div>
+    `;
+
+    // ── PROJECTS ──────────────────────────────────────────
+    const projectsHTML = projects.map((p, i) => {
+      const num = String(i + 1).padStart(3, '0');
+      const imgs = p.images.map(img => {
+        const inner = img.src
+          ? `<img src="${img.src}" alt="${img.alt}" loading="lazy">`
+          : `<div class="ph-img">Image</div>`;
+        return `<div class="img-block ${img.ratio}" data-id="${p.id}">${inner}</div>`;
+      }).join('');
+
+      return `
+        <article class="case-study">
+          <div class="cs-intro">
+            <h2 class="cs-title">${p.title}</h2>
+            <div class="cs-right">
+              <p class="cs-desc">${p.description}</p>
+              <span class="cs-meta">${p.tags}</span>
+            </div>
+          </div>
+          <div class="cs-images">${imgs}</div>
+        </article>
+      `;
+    }).join('');
+
+    document.getElementById('projects').innerHTML = projectsHTML;
+
+    // ── FOOTER ────────────────────────────────────────────
+    const footerLinks = footer.links.map(l =>
+      `<a href="${l.url}" ${l.url.startsWith('http') ? 'target="_blank"' : ''}>${l.label}</a>`
+    ).join('');
+
+    document.getElementById('footer').innerHTML = `
+      <span class="f-copy">© ${meta.year} ${meta.name}</span>
+      <div class="f-links">${footerLinks}</div>
+    `;
+
+    // ── SCROLL ANIMATION ──────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('in-view', entry.isIntersecting);
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.img-block').forEach(el => observer.observe(el));
+  })();
+  </script>
+</body>
+</html>
